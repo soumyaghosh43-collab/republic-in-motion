@@ -1,0 +1,16 @@
+# This .claude/ folder doubles as a Claude Code config home (credentials, history,
+# sessions, caches). Only the shared project settings are committed.
+.claude/*
+!.claude/settings.json
+.claude/settings.local.json
+
+# Secrets & local env
+.env
+.env.*
+*.pem
+
+# Tooling
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

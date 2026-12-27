@@ -1,0 +1,266 @@
+{
+  "updated": "2026-12-27",
+  "events": [
+    {
+      "date": "2025-02-08",
+      "title": "BJP wins Delhi after 27 years",
+      "category": "Elections",
+      "summary": "The BJP won 48 of 70 seats in the Delhi Assembly election, ending AAP's decade in power. Arvind Kejriwal and Manish Sisodia lost their own seats.",
+      "significance": "First BJP government in the national capital since 1998.",
+      "sources": [
+        { "name": "India TV", "url": "https://www.indiatvnews.com/delhi/delhi-election-results-bjp-wins-48-assembly-seats-secures-majority-after-27-years-full-winners-list-parvesh-verma-tarvinder-marwah-latest-updates-2025-02-08-975348" },
+        { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2025/2/20/rekha-gupta-of-indias-ruling-bjp-sworn-in-as-chief-minister-of-delhi" }
+      ]
+    },
+    {
+      "date": "2025-02-20",
+      "title": "Rekha Gupta sworn in as Delhi Chief Minister",
+      "category": "Governance",
+      "summary": "First-time MLA from Shalimar Bagh and former South Delhi mayor Rekha Gupta took oath, with Parvesh Verma as deputy.",
+      "significance": "Delhi's fourth woman Chief Minister.",
+      "sources": [
+        { "name": "Deccan Herald", "url": "https://www.deccanherald.com/elections/delhi/delhi-assembly-elections-2025-bjp-picks-rekha-gupta-as-new-cm-3412700" }
+      ]
+    },
+    {
+      "date": "2025-04-04",
+      "title": "Parliament passes the Waqf (Amendment) Bill",
+      "category": "Legislation",
+      "summary": "After a 12-hour debate in the Lok Sabha (288–232) and 14 hours in the Rajya Sabha (128–95), Parliament cleared the bill. It received Presidential assent on 5 April.",
+      "significance": "Overhauled the administration of waqf properties and drew more than 65 petitions to the Supreme Court.",
+      "sources": [
+        { "name": "LiveLaw", "url": "https://www.livelaw.in/amp/top-stories/rajya-sabha-passes-waqf-amendment-bill-2025-288400" },
+        { "name": "SC Observer", "url": "https://www.scobserver.in/cases/constitutionality-of-the-waqf-amendment-act-2025-asaduddin-owaisi-v-union-of-india/" }
+      ]
+    },
+    {
+      "date": "2025-04-22",
+      "title": "Pahalgam terror attack",
+      "category": "Security & Foreign Policy",
+      "summary": "Militants killed 25 Indian tourists and one Nepali national at Baisaran meadow near Pahalgam, Jammu & Kashmir.",
+      "significance": "Triggered a sharp India–Pakistan escalation and diplomatic measures.",
+      "sources": [
+        { "name": "USIP", "url": "https://www.usip.org/india-pakistan/" },
+        { "name": "Tribune", "url": "https://www.tribuneindia.com/news/india/operation-sindoor-a-timeline-of-india-pak-tensions-from-pahalgam-attack-to-modi-trump-call" }
+      ]
+    },
+    {
+      "date": "2025-04-30",
+      "title": "Cabinet approves caste enumeration in Census",
+      "category": "Governance",
+      "summary": "The Cabinet Committee on Political Affairs decided to include caste enumeration in the next Census.",
+      "significance": "First caste count in a national Census in about 70 years.",
+      "sources": [
+        { "name": "PIB", "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2255461" }
+      ]
+    },
+    {
+      "date": "2025-05-07",
+      "title": "Operation Sindoor",
+      "category": "Security & Foreign Policy",
+      "summary": "India struck nine sites in Pakistan and Pakistan-administered Kashmir that it described as terror infrastructure. Several days of drone, missile and artillery exchanges followed.",
+      "significance": "The most serious India–Pakistan military confrontation in decades.",
+      "sources": [
+        { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2025/5/7/why-did-india-strike-pakistan-all-we-know-about-operation-sindoor" },
+        { "name": "Carnegie", "url": "https://carnegieendowment.org/middle-east/posts/2025/05/indian-airstrikes-in-pakistan-may-7-2025" }
+      ]
+    },
+    {
+      "date": "2025-05-10",
+      "title": "India–Pakistan ceasefire",
+      "category": "Security & Foreign Policy",
+      "summary": "India and Pakistan agreed to stop all firing and military action on land, air and sea.",
+      "significance": "Ended four days of open hostilities.",
+      "sources": [
+        { "name": "CRS Report", "url": "https://www.everycrsreport.com/reports/IF13000.html" }
+      ]
+    },
+    {
+      "date": "2025-06-16",
+      "title": "Census 2027 formally notified",
+      "category": "Governance",
+      "summary": "The Gazette notification set a reference date of 1 March 2027. Houselisting was scheduled for April–September 2026, and it will be India's first digital Census.",
+      "significance": "The Census data will feed into delimitation and the debate on women's reservation.",
+      "sources": [
+        { "name": "PIB", "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2255461" },
+        { "name": "Business Standard", "url": "https://www.business-standard.com/india-news/census-2027-to-begin-in-october-will-include-caste-enumeration-html-125060401263_1.html" }
+      ]
+    },
+    {
+      "date": "2025-06-24",
+      "title": "ECI orders Special Intensive Revision in Bihar",
+      "category": "Elections",
+      "summary": "The Election Commission announced a Special Intensive Revision (SIR) of Bihar's electoral rolls before the Assembly polls. The previous one was in 2003.",
+      "significance": "Started a legal and political fight that later spread nationwide.",
+      "sources": [
+        { "name": "SC Observer", "url": "https://www.scobserver.in/cases/challenge-to-the-eci-special-intensive-revision-of-electoral-rolls/" }
+      ]
+    },
+    {
+      "date": "2025-07-21",
+      "title": "Vice-President Jagdeep Dhankhar resigns",
+      "category": "Governance",
+      "summary": "Dhankhar resigned on the opening day of the Monsoon Session, citing health reasons, with two years left in his term.",
+      "significance": "A rare mid-term exit that forced a Vice-Presidential election.",
+      "sources": [
+        { "name": "Business Standard", "url": "https://www.business-standard.com/politics/c-p-radhakrishnan-elected-15th-vice-president-india-125090901518_1.html" }
+      ]
+    },
+    {
+      "date": "2025-08-20",
+      "title": "130th Amendment Bill introduced",
+      "category": "Legislation",
+      "summary": "The bill proposes removing the PM, a CM or any minister who is held in custody for 30 consecutive days on charges carrying a sentence of five years or more. It was referred to a Joint Parliamentary Committee.",
+      "significance": "Sharply contested debate over accountability versus misuse of arrests.",
+      "sources": [
+        { "name": "PRS India", "url": "https://prsindia.org/billtrack/the-constitution-one-hundred-and-thirtieth-amendment-bill-2025" },
+        { "name": "LiveLaw", "url": "https://www.livelaw.in/top-stories/130th-constitution-amendment-bill-removal-by-president-governor-of-minister-detained-for-30-days-lok-sabha-refers-to-joint-parliamentary-committee-301430" }
+      ]
+    },
+    {
+      "date": "2025-09-09",
+      "title": "C. P. Radhakrishnan elected Vice-President",
+      "category": "Elections",
+      "summary": "The NDA nominee won 452 votes to the INDIA bloc candidate B. Sudershan Reddy's 300.",
+      "significance": "Became India's 15th Vice-President.",
+      "sources": [
+        { "name": "Business Standard", "url": "https://www.business-standard.com/politics/c-p-radhakrishnan-elected-15th-vice-president-india-125090901518_1.html" },
+        { "name": "Scroll", "url": "https://scroll.in/latest/1086392/nda-candidate-cp-radhakrishnan-elected-vice-president" }
+      ]
+    },
+    {
+      "date": "2025-09-15",
+      "title": "Supreme Court partly stays the Waqf Act",
+      "category": "Judiciary",
+      "summary": "The Court declined to suspend the entire Act but stayed some provisions, including sections 3(r), 3C and 14, pending final hearing.",
+      "significance": "Interim balance between legislative intent and constitutional challenge.",
+      "sources": [
+        { "name": "SC Observer", "url": "https://www.scobserver.in/cases/constitutionality-of-the-waqf-amendment-act-2025-asaduddin-owaisi-v-union-of-india/" }
+      ]
+    },
+    {
+      "date": "2025-09-22",
+      "title": "GST 2.0 takes effect",
+      "category": "Economy",
+      "summary": "The 56th GST Council collapsed the rate slabs to 5% and 18%, plus a 40% rate for select goods. The 12% and 28% slabs were removed.",
+      "significance": "The biggest structural change to GST since its 2017 launch.",
+      "sources": [
+        { "name": "Business Today", "url": "https://www.businesstoday.in/latest/economy/story/gst-20-india-unveils-sweeping-tax-reforms-to-boost-growth-and-ease-living-costs-492522-2025-09-04" },
+        { "name": "Tally", "url": "https://tallysolutions.com/gst/gst-council-meeting-september-2025-two-rate-gst-reforms/" }
+      ]
+    },
+    {
+      "date": "2025-11-14",
+      "title": "NDA sweeps Bihar with 202 seats",
+      "category": "Elections",
+      "summary": "The NDA won 202 of 243 seats: BJP 89, JD(U) 85. Nitish Kumar was sworn in as Chief Minister for a record 10th time on 20 November.",
+      "significance": "A three-fourths majority, and only the second time the NDA crossed 200 in Bihar.",
+      "sources": [
+        { "name": "ISAS (NUS)", "url": "https://www.isas.nus.edu.sg/papers/thumping-nda-win-in-bihar-nitish-returns-as-chief-minister/" },
+        { "name": "Business Standard", "url": "https://www.business-standard.com/politics/tejashwi-yadav-rjd-nitish-kumar-cm-oath-nda-government-bihar-elections-125112000768_1.html" }
+      ]
+    },
+    {
+      "date": "2025-11-24",
+      "title": "Justice Surya Kant becomes 53rd CJI",
+      "category": "Judiciary",
+      "summary": "President Droupadi Murmu administered the oath. Justice Kant succeeded Justice B. R. Gavai, and his tenure runs until February 2027.",
+      "significance": "Heads the Court during key electoral and constitutional cases.",
+      "sources": [
+        { "name": "Business Today", "url": "https://www.businesstoday.in/india/story/justice-surya-kant-sworn-in-as-the-53rd-chief-justice-of-india-503369-2025-11-24" },
+        { "name": "President of India", "url": "https://presidentofindia.nic.in/press_releases/press-communique-30" }
+      ]
+    },
+    {
+      "date": "2026-01-20",
+      "title": "Nitin Nabin takes over as BJP president",
+      "category": "Parties",
+      "summary": "The 45-year-old five-time MLA from Bihar was elected unopposed, succeeding J. P. Nadda.",
+      "significance": "The youngest national president in the BJP's history.",
+      "sources": [
+        { "name": "News on AIR", "url": "https://www.newsonair.gov.in/nitin-nabin-becomes-national-president-of-bharatiya-janata-party" },
+        { "name": "Scroll", "url": "https://scroll.in/latest/1090110/scroll_in" }
+      ]
+    },
+    {
+      "date": "2026-05-04",
+      "title": "Five-state verdict redraws the map",
+      "category": "Elections",
+      "summary": "The BJP swept West Bengal and kept Assam. Vijay's TVK emerged as the largest party in Tamil Nadu, the Congress-led UDF won Kerala, and the NDA retained Puducherry.",
+      "significance": "Ended TMC rule in Bengal, broke the Dravidian duopoly and left the Left without a state government.",
+      "sources": [
+        { "name": "India TV", "url": "https://www.indiatvnews.com/news/india/assembly-election-results-2026-bjp-sweeps-bengal-retains-power-in-assam-tvk-stuns-tamil-nadu-udf-in-kerala-and-nda-in-puducherry-2026-05-04-1039928" },
+        { "name": "ThePrint", "url": "https://theprint.in/elections/election-results-live-updates-west-bengal-tamil-nadu-kerala-assam-puducherry/2920943/" }
+      ]
+    },
+    {
+      "date": "2026-05-09",
+      "title": "Suvendu Adhikari: Bengal's first BJP CM",
+      "category": "Governance",
+      "summary": "Adhikari took oath at Brigade Parade Ground after the BJP won 207 of 294 seats. He had defeated Mamata Banerjee in Bhabanipur.",
+      "significance": "Ended 15 years of Trinamool Congress rule.",
+      "sources": [
+        { "name": "Outlook", "url": "https://www.outlookindia.com/national/suvendu-adhikari-sworn-in-as-west-bengals-first-bjp-chief-minister" },
+        { "name": "News on AIR", "url": "https://newsonair.gov.in/suvendu-adhikari-takes-oath-as-first-bjp-cm-of-west-bengal/" }
+      ]
+    },
+    {
+      "date": "2026-05-10",
+      "title": "Vijay sworn in as Tamil Nadu CM",
+      "category": "Governance",
+      "summary": "TVK founder C. Joseph Vijay formed a government backed by 107 TVK MLAs along with the Congress, CPI, CPI(M), VCK and IUML.",
+      "significance": "The first non-Dravidian-party government in Tamil Nadu in about six decades.",
+      "sources": [
+        { "name": "Scroll", "url": "https://scroll.in/latest/1092734/scroll_in" },
+        { "name": "The News Minute", "url": "https://www.thenewsminute.com/tamil-nadu/joseph-vijay-takes-oath-as-tamil-nadu-cm-shattering-decades-of-dravidian-duopoly" }
+      ]
+    },
+    {
+      "date": "2026-05-18",
+      "title": "New governments in Assam, Puducherry and Kerala",
+      "category": "Governance",
+      "summary": "Himanta Biswa Sarma began a second term in Assam (12 May), N. Rangasamy a record fifth term in Puducherry (13 May), and V. D. Satheesan took charge of Kerala (18 May).",
+      "significance": "The UDF returned to Kerala after 10 years.",
+      "sources": [
+        { "name": "Scroll", "url": "https://scroll.in/latest/1092933/scroll_in" },
+        { "name": "ThePrint", "url": "https://theprint.in/india/himanta-biswa-sarma-sworn-in-for-second-straight-term-as-assam-chief-minister/2928669/" },
+        { "name": "News on AIR", "url": "https://www.newsonair.gov.in/n-rangasamy-sworn-in-as-puducherry-chief-minister-for-record-fifth-term/" }
+      ]
+    },
+    {
+      "date": "2026-05-27",
+      "title": "Supreme Court upholds Bihar SIR",
+      "category": "Judiciary",
+      "summary": "A bench of CJI Surya Kant and Justice Joymalya Bagchi unanimously upheld the Election Commission's power to conduct the Special Intensive Revision.",
+      "significance": "Cleared the way for the nationwide rollout of the SIR.",
+      "sources": [
+        { "name": "Supreme Court of India", "url": "https://api.sci.gov.in/supremecourt/2025/35785/35785_2025_1_1501_71617_Judgement_27-May-2026.pdf" },
+        { "name": "Onmanorama", "url": "https://www.onmanorama.com/news/india/2026/05/27/sc-upholds-eci-s-power-to-conduct-sir-says-it-strengthens-free-fair-elections.html" }
+      ]
+    },
+    {
+      "date": "2026-06-06",
+      "title": "Gen Z 'Cockroach Janta Party' protests",
+      "category": "Civil Society",
+      "summary": "A satirical online youth movement moved onto the streets at Jantar Mantar over the NEET paper leak and demanded the Education Minister's resignation. A march toward Parliament on 20 July led to clashes with police.",
+      "significance": "India's version of the global Gen Z protest wave and a new youth voice in politics.",
+      "sources": [
+        { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/6/16/my-voice-is-being-heard-a-month-of-indias-cockroach-janta-party" },
+        { "name": "NPR", "url": "https://npr.org/2026/07/20/nx-s1-5889515/india-gen-z-cockroach-party-protests" },
+        { "name": "Chatham House", "url": "https://www.chathamhouse.org/2026/07/has-cockroach-movement-changed-indian-politics" }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Delimitation amendment clears Parliament",
+      "category": "Legislation",
+      "summary": "The Constitution (132nd Amendment) Bill passed the Lok Sabha 363–166 and the Rajya Sabha 177–65. It raises the Lok Sabha cap to 850, increases every state's seats by 50% and operationalises 33% women's reservation.",
+      "significance": "The largest restructuring of Parliament since independence, with women's quota targeted by 2029.",
+      "sources": [
+        { "name": "LiveLaw (LS)", "url": "https://www.livelaw.in/top-stories/delimitation-lok-sabha-passes-constitution-132nd-amendment-bill-by-363-166-560828" },
+        { "name": "LiveLaw (RS)", "url": "https://www.livelaw.in/top-stories/constitution-132nd-amendment-bill-on-delimitation-crosses-rajya-sabha-by-177-65-561083" },
+        { "name": "PRS India", "url": "https://prsindia.org/billtrack/the-delimitation-bill-2026" }
+      ]
+    }
+  ]
+}
