@@ -15,17 +15,29 @@ const KEYWORDS = /\b(BJP|Congress|AAP|TMC|DMK|TVK|parliament|lok sabha|rajya sab
 const MAX_ITEMS = 30;
 const OUT = fileURLToPath(new URL('../data/headlines.json', import.meta.url));
 
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+// Single pass over entities, so "&amp;quot;" correctly becomes "&quot;" (not '"').
+const entity = (match, body) => {
+  if (body[0] === '#') {
+    const cp = body[1] === 'x' || body[1] === 'X' ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+    return Number.isInteger(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : match;
+  }
+  return NAMED[body.toLowerCase()] ?? match;
+};
+
 const decode = (s) =>
   s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&(#[xX][0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, entity)
     .trim();
+
+// Returns an ISO string, or null for a missing/unparseable date (item is then skipped).
+const isoDate = (raw) => {
+  const d = new Date(raw);
+  return raw && !Number.isNaN(d.getTime()) ? d.toISOString() : null;
+};
 
 const tag = (xml, name) => {
   const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i'));
@@ -39,12 +51,14 @@ async function readFeed({ source, url }) {
   });
   if (!res.ok) throw new Error(`${source}: HTTP ${res.status}`);
   const xml = await res.text();
-  return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].map(([item]) => ({
-    title: tag(item, 'title'),
-    link: tag(item, 'link'),
-    source,
-    date: new Date(tag(item, 'pubDate') || Date.now()).toISOString(),
-  }));
+  return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)]
+    .map(([item]) => ({
+      title: tag(item, 'title'),
+      link: tag(item, 'link'),
+      source,
+      date: isoDate(tag(item, 'pubDate')),
+    }))
+    .filter((it) => it.date);
 }
 
 const results = await Promise.allSettled(FEEDS.map(readFeed));

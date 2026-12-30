@@ -56,9 +56,11 @@ body::before {
     radial-gradient(60vw 60vw at 85% -10%, rgba(255, 153, 51, 0.10), transparent 60%),
     radial-gradient(50vw 50vw at -10% 110%, rgba(31, 163, 74, 0.10), transparent 60%);
 }
-.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; }
+/* Scroll progress only means something when JS drives it; .motion is set by main.js. */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; display: none; }
+.motion .progress { display: block; }
 .progress span {
-  display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
+  display: block; height: 100%; width: 100%; transform-origin: 0 50%;
   background: linear-gradient(90deg, var(--saffron), var(--white) 50%, var(--green));
 }
 .cursor-glow {
@@ -93,6 +95,19 @@ body::before {
 .hero-inner { max-width: 920px; text-align: center; }
 .eyebrow {
   margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--saffron);
+}
+.eyebrow.live { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .5em; }
+.pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.pulse::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--green);
+  animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+}
+@keyframes ping { 75%, 100% { transform: scale(3); opacity: 0; } }
+.rotator { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .1em; }
+.rotator-word {
+  display: inline-block; color: var(--white);
+  background: linear-gradient(90deg, var(--saffron), var(--white), var(--green));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .hero-title { font-size: clamp(48px, 11vw, 132px); font-weight: 900; }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: .06em; }
@@ -169,7 +184,7 @@ section { position: relative; }
 .timeline { position: relative; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .spine { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--border); }
 .spine-fill {
-  position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0);
+  position: absolute; inset: 0; transform-origin: 50% 0;
   background: linear-gradient(to bottom, var(--saffron), var(--white), var(--green));
   box-shadow: 0 0 16px rgba(255, 153, 51, .5);
 }

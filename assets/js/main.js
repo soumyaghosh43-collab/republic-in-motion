@@ -39,7 +39,10 @@
 
   function renderTimeline({ events, updated }) {
     const list = $('#events');
-    const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
+    // Skip malformed entries so one bad hand-edit can't blank the page.
+    const sorted = events
+      .filter((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.title)
+      .sort((a, b) => a.date.localeCompare(b.date));
     let year = null;
 
     for (const ev of sorted) {
@@ -57,7 +60,7 @@
         el('h3', { textContent: ev.title }),
         el('p', { textContent: ev.summary }),
         ev.significance ? el('p', { className: 'why', textContent: ev.significance }) : null,
-        el('div', { className: 'sources' }, ev.sources.map((s) =>
+        el('div', { className: 'sources' }, (ev.sources || []).map((s) =>
           el('a', { href: safeUrl(s.url), target: '_blank', rel: 'noopener noreferrer', textContent: s.name }))),
       ]);
       card.style.setProperty('--c', colorFor(ev.category));
@@ -71,9 +74,11 @@
       list.append(li);
     }
 
-    $('#events-updated').textContent = fmtDate(updated);
-    $('#events-updated').dateTime = updated;
-    document.querySelector('[data-count="events"]').dataset.count = events.length;
+    if (updated) {
+      $('#events-updated').textContent = fmtDate(updated);
+      $('#events-updated').dateTime = updated;
+    }
+    document.querySelector('[data-count="events"]').dataset.count = sorted.length;
 
     // filter chips
     const cats = ['All', ...new Set(sorted.map((e) => e.category))];
@@ -101,7 +106,8 @@
   }
 
   function applyFilter(initial = false) {
-    const items = $$('#events .event, #events .year');
+    // Cards are included so a card switching columns (left <-> right) animates across.
+    const items = $$('#events .event, #events .year, #events .card');
     const flipState = animate && window.Flip && !initial ? Flip.getState(items) : null;
 
     const visibleYears = new Set();
@@ -126,8 +132,14 @@
         duration: 0.6,
         ease: 'power3.inOut',
         stagger: 0.015,
+        nested: true,
+        clearProps: 'transform',
         onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.04 }),
-        onComplete: () => ScrollTrigger.refresh(),
+        onComplete: () => {
+          // Flip can interrupt a card's slide-in midway; settle every revealed card.
+          gsap.set($$('#events .card[data-revealed]'), { clearProps: 'transform,opacity' });
+          ScrollTrigger.refresh();
+        },
       });
     } else if (hasGsap && !initial) {
       ScrollTrigger.refresh();
@@ -208,7 +220,8 @@
       .from('.hero-title .char', { yPercent: 110, rotate: 8, duration: 1.1, stagger: 0.035 }, '-=0.4')
       .from('.hero-title .accent', { yPercent: 100, opacity: 0, duration: 1.2 }, '-=0.8')
       .from('.hero-sub', { y: 24, opacity: 0, duration: 0.9 }, '-=0.7')
-      .from('.hero-cta .btn', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.6')
+      // clearProps hands transform back to the stylesheet so :hover lift works
+      .from('.hero-cta .btn', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1, clearProps: 'transform' }, '-=0.6')
       .from('.nav', { y: -30, opacity: 0, duration: 0.8 }, 0.2);
 
     // hero parallax out
@@ -219,9 +232,11 @@
   }
 
   function scrollEffects() {
-    gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+    // Default CSS state is fully drawn; these scrub from 0 only when animating.
+    document.documentElement.classList.add('motion');
+    gsap.fromTo('.progress span', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
-    gsap.to('.spine-fill', {
+    gsap.fromTo('.spine-fill', { scaleY: 0 }, {
       scaleY: 1, ease: 'none',
       scrollTrigger: { trigger: '.timeline', start: 'top 60%', end: 'bottom 60%', scrub: 0.4 },
     });
@@ -237,12 +252,17 @@
       scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true },
     });
 
-    // timeline cards slide in from their side
+    // Timeline cards slide in from their side. The side is read when the trigger fires,
+    // since filtering can move a card to the other column before it is revealed.
+    // clearProps returns transform to the stylesheet so the hover tilt works.
     $$('.event').forEach((li) => {
-      gsap.from(li.querySelector('.card'), {
-        x: li.classList.contains('left') && innerWidth > 820 ? -80 : 80,
-        opacity: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: li, start: 'top 88%', once: true },
+      const card = li.querySelector('.card');
+      gsap.set(card, { opacity: 0 });
+      ScrollTrigger.create({
+        trigger: li, start: 'top 88%', once: true,
+        onEnter: () => (card.dataset.revealed = '1') && gsap.fromTo(card,
+          { x: li.classList.contains('left') && innerWidth > 820 ? -80 : 80, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }),
       });
     });
     $$('.year span').forEach((y) =>
@@ -264,6 +284,21 @@
     });
   }
 
+  // Cycles the eyebrow word: each one rolls up out of view and the next rolls in.
+  function rotateWords() {
+    const word = $('.rotator-word');
+    const words = ['elections', 'Parliament', 'courts', 'coalitions', 'protests', 'democracy'];
+    let i = words.length - 1; // HTML starts on 'democracy'
+    const next = () => {
+      i = (i + 1) % words.length;
+      gsap.timeline()
+        .to(word, { yPercent: -110, opacity: 0, duration: 0.35, ease: 'power2.in' })
+        .call(() => { word.textContent = words[i]; })
+        .fromTo(word, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+    };
+    gsap.delayedCall(2.4, function loop() { next(); gsap.delayedCall(2.6, loop); });
+  }
+
   function cursorGlow() {
     const glow = $('.cursor-glow');
     if (!animate || !matchMedia('(hover: hover)').matches) return;
@@ -273,21 +308,25 @@
   }
 
   /* ---------------- Boot ---------------- */
-  if (animate) intro();
+  if (animate) { intro(); rotateWords(); }
   cursorGlow();
 
+  // Each step is isolated so a failure in one (e.g. bad data) can't stop the rest.
+  const attempt = (label, fn) => { try { fn(); } catch (err) { console.error(`[republic] ${label} failed`, err); } };
+
   Promise.allSettled([loadJson('data/events.json'), loadJson('data/headlines.json')]).then(([ev, hl]) => {
-    if (ev.status === 'fulfilled') {
-      renderTimeline(ev.value);
-    } else {
+    attempt('timeline', () => {
+      if (ev.status === 'fulfilled' && Array.isArray(ev.value.events)) return renderTimeline(ev.value);
       $('.empty').textContent = 'Could not load events. Serve the site over HTTP, not file://.';
       $('.empty').hidden = false;
-    }
+    });
 
-    if (hl.status === 'fulfilled' && hl.value.items?.length) renderHeadlines(hl.value);
-    else headlinesFailed();
+    attempt('headlines', () => {
+      if (hl.status === 'fulfilled' && hl.value.items?.length) renderHeadlines(hl.value);
+      else headlinesFailed();
+    });
 
-    countUp();
-    if (animate) scrollEffects();
+    attempt('counters', countUp);
+    if (animate) attempt('animations', scrollEffects);
   });
 })();

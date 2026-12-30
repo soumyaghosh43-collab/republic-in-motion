@@ -67,12 +67,19 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
 
     angle += 0.0012;
-    if (!reduce) raf = requestAnimationFrame(frame);
+    if (!reduce && visible) raf = requestAnimationFrame(frame);
   }
 
+  let visible = true;
   build(); frame();
 
-  addEventListener('resize', () => { cancelAnimationFrame(raf); build(); frame(); });
+  // Rebuild on resize, but only restart the loop if the hero is on screen
+  // (mobile URL-bar resizes fire while scrolled away).
+  addEventListener('resize', () => {
+    cancelAnimationFrame(raf);
+    build();
+    if (visible) frame();
+  });
   canvas.parentElement.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
   });
@@ -80,7 +87,8 @@
 
   // Pause when hero is off-screen to save battery.
   new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
     cancelAnimationFrame(raf);
-    if (entry.isIntersecting && !reduce) raf = requestAnimationFrame(frame);
+    if (visible) frame(); // loops itself unless reduced motion (then one static frame)
   }).observe(canvas);
 })();
